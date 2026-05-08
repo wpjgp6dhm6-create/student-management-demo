@@ -1,0 +1,28 @@
+# 1. 配置服务器端口
+server:
+  port: 8080  # 可以改成其他端口，比如 8888、9090 等
+
+# 2. 配置数据库连接
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/student_db?serverTimezone=GMT%2B8
+    username: root
+    password: 123456
+
+# 3. MyBatis-Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 4. 日志配置 - 忽略静态资源找不到的警告
+logging:
+  level:
+    org.springframework.web.servlet.resource.ResourceHttpRequestHandler: ERROR
+
+#逻辑删除全局配置
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted  # 逻辑删除字段名
+      logic-not-delete-value: 0      # 未删除值
+      logic-delete-value: 1          # 已删除值
